@@ -93,6 +93,8 @@
 </div>
 <script>
 const GAS_URL = 'https://script.google.com/macros/s/AKfycbwPTWsIa5-Ir2mibs_kAKwgGNZUVRFKkp90-VLbtfNHj3Asyx6Jv0dt7BY0CMVf4x5C/exec';
+// ページを開いた直後に、裏でGASを起こしておく(しばらく使われていないと初回の応答が遅くなるため。購入ボタンを押した後の待ち時間を短くする)
+try { fetch(GAS_URL + '?action=health', { cache: 'no-store' }).catch(function () {}); } catch (e) {}
 async function startCheckout(plan, btn) {
     const errorEl = document.getElementById('errorMsg');
     errorEl.style.display = 'none';
