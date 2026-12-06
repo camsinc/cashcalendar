@@ -5,6 +5,32 @@
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <title>購入完了 - CashCalendar</title>
     <meta name="robots" content="noindex, follow">
+<!-- ▼ 社内の印(ccInternal-flag-v1): ?internal=1 で開くと、このブラウザでは計測(GA4・Meta)を送らない。?internal=0 で解除 -->
+<script>
+(function () {
+  try {
+    var m = location.search.match(/[?&]internal=([01])(?:&|$)/);
+    if (m) { if (m[1] === '1') localStorage.setItem('ccInternal', '1'); else localStorage.removeItem('ccInternal'); }
+    if (localStorage.getItem('ccInternal') === '1') {
+      window.ccInternal = true;
+      window['ga-disable-G-2W445QW2F4'] = true;   // GA4: 以後のデータ送信を止める
+      window.fbq = function () {};                // Meta: ピクセルを読み込まず、呼び出しも無視する
+      // 購入ページ・試用版へのリンクにも印を引き継ぐ(ドメインが違うと印が引き継がれないため)
+      document.addEventListener('DOMContentLoaded', function () {
+        var links = document.querySelectorAll('a[href*="camsinc.github.io/cashcalendar"], a[href*="cashcalendar.jp"]');
+        for (var i = 0; i < links.length; i++) {
+          var a = links[i];
+          if (a.hostname === location.hostname || a.href.indexOf('internal=') > -1) continue;
+          if (a.protocol !== 'https:' && a.protocol !== 'http:') continue;
+          var hash = a.hash;
+          var base = a.href.replace(hash, '');
+          a.href = base + (base.indexOf('?') > -1 ? '&' : '?') + 'internal=1' + hash;
+        }
+      });
+    }
+  } catch (e) {}
+})();
+</script>
     <!-- ▼ Googleアナリティクス -->
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-2W445QW2F4"></script>
     <script>
