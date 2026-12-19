@@ -3,681 +3,291 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>CashCalendar - 資金管理ソフト</title>
+    <title>よくある質問 - CashCalendar</title>
 
     <!-- SEO -->
-    <meta name="description" content="CashCalendarは中小企業・個人事業主向けの資金管理ソフトです。今日時点の資金残高や今後の入出金予定がひと目で分かります。試用版無料。Windows・Mac対応。">
-    <meta name="keywords" content="資金管理,キャッシュフロー,中小企業,個人事業主,資金管理ソフト,CashCalendar">
-    <meta name="author" content="CashCalendar">
+    <meta name="description" content="CashCalendarに関するよくある質問をまとめました。試用版・正規版の違い、インストール方法、データの保存先など詳しくご説明します。">
+    <meta name="keywords" content="資金管理,よくある質問,FAQ,CashCalendar,使い方">
     <meta name="robots" content="index, follow">
 
     <!-- OGP -->
-    <meta property="og:title" content="CashCalendar - 資金管理ソフト">
-    <meta property="og:description" content="中小企業・個人事業主向けの資金管理ソフト。今日時点の資金残高や今後の入出金予定がひと目で分かります。">
+    <meta property="og:title" content="よくある質問 - CashCalendar">
+    <meta property="og:description" content="CashCalendarに関するよくある質問をまとめました。試用版・正規版の違い、インストール方法など。">
     <meta property="og:type" content="website">
-    <meta property="og:url" content="https://camsinc.github.io/cashcalendar/">
+    <meta property="og:url" content="https://camsinc.github.io/cashcalendar/faq/">
     <meta property="og:site_name" content="CashCalendar">
     <meta property="og:locale" content="ja_JP">
 
     <!-- Twitter Card -->
     <meta name="twitter:card" content="summary">
-    <meta name="twitter:title" content="CashCalendar - 資金管理ソフト">
-    <meta name="twitter:description" content="中小企業・個人事業主向けの資金管理ソフト。今日時点の資金残高や今後の入出金予定がひと目で分かります。">
+    <meta name="twitter:title" content="よくある質問 - CashCalendar">
+    <meta name="twitter:description" content="CashCalendarに関するよくある質問をまとめました。">
 
     <style>
         * { margin: 0; padding: 0; box-sizing: border-box; }
         body {
             font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', 'Noto Sans JP', sans-serif;
+            background: #f4f6f9;
+            min-height: 100vh;
+            padding: 0 0 60px;
             color: #1f2937;
-            background: #ffffff;
         }
-        a { color: inherit; }
-        .wrap { max-width: 860px; margin: 0 auto; padding: 0 20px; }
-
-        /* Hero */
-        .hero {
+        .container {
+            max-width: 720px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        .header {
             background: #14213d;
-            color: #fff;
-            padding: 64px 20px 56px;
+            padding: 48px 20px 40px;
+            margin-bottom: 32px;
             text-align: center;
         }
-        .hero .badge {
-            display: inline-block;
-            background: rgba(255,255,255,0.12);
-            padding: 6px 16px;
-            border-radius: 20px;
-            font-size: 0.8rem;
-            margin-bottom: 18px;
+        .header h1 {
+            font-size: 1.9rem;
+            color: #ffffff;
+            margin-bottom: 8px;
+            font-weight: 700;
             letter-spacing: 0.02em;
         }
-        .hero h1 {
-            font-size: 2.1rem;
-            font-weight: 700;
-            margin-bottom: 14px;
-            letter-spacing: 0.01em;
-        }
-        .hero p {
-            font-size: 1rem;
-            color: rgba(255,255,255,0.78);
-            max-width: 520px;
-            margin: 0 auto 30px;
-            line-height: 1.8;
-        }
-        .hero-banner {
-            max-width: 860px;
-            margin: 0 auto 28px;
-            border-radius: 10px;
-            overflow: hidden;
-            box-shadow: 0 20px 50px rgba(0,0,0,0.35);
-        }
-        .hero-banner img { display: block; width: 100%; }
-        .btn-primary {
-            display: inline-block;
-            background: #ffffff;
-            color: #14213d;
-            padding: 15px 36px;
-            border-radius: 6px;
-            text-decoration: none;
-            font-weight: 700;
-            font-size: 1rem;
-        }
-        .btn-primary:hover { background: #eef0f4; }
-
-        /* Video */
-        .video-wrap {
-            max-width: 720px;
-            margin: 36px auto 0;
-        }
-        .video-frame {
-            position: relative;
-            width: 100%;
-            padding-top: 56.25%;
-            background: #0b1526;
-            border-radius: 10px;
-            overflow: hidden;
-            box-shadow: 0 20px 50px rgba(0,0,0,0.35);
-        }
-        .video-frame iframe {
-            position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: 0;
-        }
-
-        /* Hero screenshot */
-        .hero-shot {
-            max-width: 760px;
-            margin: 40px auto 0;
-            border-radius: 10px;
-            overflow: hidden;
-            box-shadow: 0 25px 60px rgba(0,0,0,0.4);
-        }
-        .hero-shot img { display: block; width: 100%; }
-
-        /* Showcase (screenshot + text rows) */
-        .showcase-row {
-            display: grid;
-            grid-template-columns: 1.1fr 1fr;
-            gap: 40px;
-            align-items: center;
-            max-width: 860px;
-            margin: 0 auto 64px;
-        }
-        .showcase-row:last-child { margin-bottom: 0; }
-        .showcase-row.reverse .showcase-img { order: 2; }
-        .showcase-row.reverse .showcase-text { order: 1; }
-        .showcase-img img {
-            width: 100%;
-            display: block;
-            border-radius: 8px;
-            border: 1px solid #e3e6ec;
-            box-shadow: 0 14px 34px rgba(20,33,61,0.12);
-        }
-        .showcase-text .tag {
-            display: inline-block;
-            font-size: 0.72rem;
-            font-weight: 700;
-            color: #14213d;
-            background: #eef0f4;
-            padding: 4px 12px;
-            border-radius: 20px;
-            margin-bottom: 12px;
-        }
-        .showcase-text h3 { font-size: 1.2rem; font-weight: 700; color: #14213d; margin-bottom: 10px; }
-        .showcase-text p { font-size: 0.92rem; color: #5b6472; line-height: 1.8; }
-
-        @media (max-width: 700px) {
-            .showcase-row, .showcase-row.reverse { grid-template-columns: 1fr; gap: 18px; }
-            .showcase-row.reverse .showcase-img { order: 1; }
-            .showcase-row.reverse .showcase-text { order: 2; }
-        }
-
-        /* Sections */
-        section { padding: 56px 20px; }
-        .section-label {
-            text-align: center;
-            font-size: 0.8rem;
-            font-weight: 700;
-            color: #14213d;
-            letter-spacing: 0.08em;
-            margin-bottom: 10px;
-        }
-        .section-title {
-            text-align: center;
-            font-size: 1.5rem;
-            font-weight: 700;
-            color: #14213d;
-            margin-bottom: 40px;
-        }
-
-        /* Problem */
-        .problem-list {
-            max-width: 560px;
-            margin: 0 auto;
-            list-style: none;
-        }
-        .problem-list li {
-            padding: 14px 0 14px 34px;
-            position: relative;
-            font-size: 0.98rem;
-            color: #4b5563;
-            border-bottom: 1px solid #eee;
-        }
-        .problem-list li:before {
-            content: "?";
-            position: absolute;
-            left: 0;
-            top: 12px;
-            width: 22px; height: 22px;
-            background: #fde8e8;
-            color: #c0392b;
-            border-radius: 50%;
-            font-size: 0.72rem;
-            font-weight: 700;
-            display: flex; align-items: center; justify-content: center;
-        }
-
-        /* Features */
-        .features { background: #f4f6f9; }
-        .feature-grid {
-            display: grid;
-            grid-template-columns: repeat(2, 1fr);
-            gap: 16px;
-            max-width: 720px;
-            margin: 0 auto;
-        }
-        .feature-card {
-            background: #fff;
-            border: 1px solid #e3e6ec;
-            border-radius: 8px;
-            padding: 24px;
-        }
-        .feature-card .icon { font-size: 1.6rem; margin-bottom: 10px; }
-        .feature-card h3 { font-size: 1rem; font-weight: 700; color: #14213d; margin-bottom: 8px; }
-        .feature-card p { font-size: 0.88rem; color: #5b6472; line-height: 1.7; }
-
-        /* Pricing */
-        .plans {
-            display: grid;
-            grid-template-columns: repeat(2, 1fr);
-            gap: 20px;
-            max-width: 640px;
-            margin: 0 auto;
-        }
-        .plan-card {
-            border: 1px solid #e3e6ec;
-            border-radius: 10px;
-            padding: 28px 24px;
-            text-align: center;
-            position: relative;
-        }
-        .plan-card.highlight { border: 2px solid #14213d; }
-        .plan-badge {
-            position: absolute;
-            top: -12px; left: 50%; transform: translateX(-50%);
-            background: #14213d; color: #fff;
-            font-size: 0.7rem; font-weight: 700;
-            padding: 4px 14px; border-radius: 20px;
-            white-space: nowrap;
-        }
-        .plan-name { font-size: 0.95rem; font-weight: 700; color: #14213d; margin-bottom: 10px; }
-        .plan-strike { font-size: 0.82rem; color: #9aa1ab; text-decoration: line-through; }
-        .plan-price { font-size: 1.9rem; font-weight: 700; color: #14213d; margin: 4px 0; }
-        .plan-price small { font-size: 0.85rem; font-weight: 500; }
-        .plan-sub { font-size: 0.82rem; color: #6b7280; margin-bottom: 20px; min-height: 34px; }
-        .btn-plan {
-            display: block;
-            background: #14213d; color: #fff;
-            padding: 12px 0; border-radius: 6px;
-            text-decoration: none; font-weight: 700; font-size: 0.92rem;
-        }
-        .btn-plan:hover { background: #1f2f52; }
-        .price-note { text-align: center; font-size: 0.82rem; color: #9aa1ab; margin-top: 20px; }
-
-        /* Trust */
-        .trust { background: #f4f6f9; text-align: center; }
-        .trust-badges {
-            display: flex; justify-content: center; gap: 28px; flex-wrap: wrap;
-            font-size: 0.85rem; color: #4b5563; margin-top: 6px;
-        }
-        .trust-badges div { display: flex; align-items: center; gap: 8px; }
-
-        /* LINE support */
-        .line-support {
-            background: #06C755;
-            border-radius: 10px;
-            padding: 30px 24px;
-            max-width: 640px;
-            margin: 0 auto;
-            text-align: center;
-            color: #fff;
-        }
-        .line-support h3 { font-size: 1.15rem; font-weight: 700; margin-bottom: 8px; }
-        .line-support p { font-size: 0.9rem; color: rgba(255,255,255,0.92); margin-bottom: 20px; line-height: 1.7; }
-        .line-support .response-badge {
-            display: inline-block;
-            background: rgba(255,255,255,0.18);
-            font-size: 0.78rem;
-            font-weight: 700;
-            padding: 5px 14px;
-            border-radius: 20px;
-            margin-bottom: 14px;
-        }
-        .btn-line {
-            display: inline-block;
-            background: #fff;
-            color: #06C755;
-            padding: 13px 32px;
-            border-radius: 6px;
-            text-decoration: none;
-            font-weight: 700;
+        .header p {
+            color: rgba(255,255,255,0.72);
             font-size: 0.95rem;
         }
-        .btn-line:hover { background: #eef0f4; }
-
-        /* Referral */
-        .referral {
-            background: #fff3e0;
-            border: 1px solid #ffd699;
-            border-radius: 10px;
-            padding: 24px;
-            max-width: 640px;
-            margin: 0 auto;
-            text-align: center;
+        .section-title {
+            color: #14213d;
+            font-size: 1.05rem;
+            font-weight: 700;
+            margin: 36px 0 14px;
+            padding-bottom: 8px;
+            border-bottom: 2px solid #d6dbe3;
+            letter-spacing: 0.02em;
         }
-        .referral .tag {
-            display: inline-block; background: #f57f17; color: #fff;
-            font-size: 0.72rem; font-weight: 700; padding: 3px 12px; border-radius: 20px;
-            margin-bottom: 10px;
-        }
-        .referral p { font-size: 0.92rem; color: #6b4a00; line-height: 1.7; }
-
-        /* Downloads */
-        .downloads {
-            display: grid;
-            grid-template-columns: repeat(2, 1fr);
-            gap: 16px;
-            max-width: 560px;
-            margin: 0 auto;
-        }
-        .dl-card {
+        .section-title:first-of-type { margin-top: 0; }
+        .faq-item {
+            background: #ffffff;
             border: 1px solid #e3e6ec;
-            border-radius: 8px;
-            padding: 22px;
-            text-align: center;
+            border-radius: 6px;
+            padding: 22px 24px;
+            margin-bottom: 12px;
         }
-        .dl-card h3 { font-size: 0.95rem; color: #14213d; margin-bottom: 8px; }
-        .dl-card p { font-size: 0.82rem; color: #6b7280; margin-bottom: 16px; line-height: 1.6; }
-        .trial-tags { display: flex; justify-content: center; gap: 6px; margin-bottom: 16px; flex-wrap: wrap; }
-        .trial-tag {
-            display: inline-block; background: #eef2f7; color: #14213d;
-            font-size: 0.68rem; font-weight: 700; padding: 3px 10px; border-radius: 20px;
+        .question {
+            font-size: 0.98rem;
+            font-weight: 700;
+            color: #14213d;
+            margin-bottom: 10px;
+            padding-left: 34px;
+            position: relative;
         }
-        .btn-outline {
-            display: inline-block;
-            border: 1px solid #14213d; color: #14213d;
-            padding: 9px 18px; border-radius: 6px;
-            text-decoration: none; font-size: 0.85rem; font-weight: 600;
-        }
-        .btn-outline:hover { background: #14213d; color: #fff; }
-        .btn-solid {
-            display: inline-block;
-            background: #C2703D; color: #fff;
-            border: 1px solid #C2703D;
-            padding: 9px 18px; border-radius: 6px;
-            text-decoration: none; font-size: 0.85rem; font-weight: 600;
-        }
-        .btn-solid:hover { background: #A85F2F; }
-
-        /* Final CTA */
-        .final-cta { background: #14213d; color: #fff; text-align: center; }
-        .final-cta h2 { font-size: 1.4rem; margin-bottom: 14px; }
-        .final-cta p { color: rgba(255,255,255,0.75); margin-bottom: 26px; font-size: 0.95rem; }
-
-        /* Footer */
-        footer {
-            padding: 32px 20px 40px;
-            text-align: center;
-            font-size: 0.85rem;
-            color: #6b7280;
-        }
-        footer a { text-decoration: none; color: #14213d; font-weight: 600; margin: 0 10px; }
-        footer a:hover { text-decoration: underline; }
-        footer .copyright { margin-top: 18px; color: #9aa1ab; font-size: 0.78rem; }
-
-        @media (max-width: 560px) {
-            .feature-grid, .plans, .downloads { grid-template-columns: 1fr; }
-            .hero h1 { font-size: 1.6rem; }
-        }
-
-        /* Lightbox */
-        .showcase-img img, .hero-shot img { cursor: zoom-in; }
-        .lightbox {
-            display: none;
-            position: fixed; inset: 0;
-            background: rgba(11,21,38,0.9);
-            z-index: 999;
+        .question:before {
+            content: "Q";
+            position: absolute;
+            left: 0;
+            top: -1px;
+            background: #14213d;
+            color: white;
+            width: 22px;
+            height: 22px;
+            border-radius: 4px;
+            font-size: 0.72rem;
+            display: flex;
             align-items: center;
             justify-content: center;
-            padding: 30px;
-            cursor: zoom-out;
+            font-weight: 700;
         }
-        .lightbox.open { display: flex; }
-        .lightbox img {
-            max-width: 100%;
-            max-height: 100%;
-            border-radius: 6px;
-            box-shadow: 0 20px 60px rgba(0,0,0,0.5);
+        .answer {
+            font-size: 0.92rem;
+            color: #4b5563;
+            line-height: 1.8;
+            padding-left: 34px;
+            position: relative;
         }
-        .lightbox .close-btn {
+        .answer:before {
+            content: "A";
             position: absolute;
-            top: 20px; right: 28px;
-            color: #fff;
-            font-size: 2rem;
-            font-weight: 300;
-            line-height: 1;
+            left: 0;
+            top: 0;
+            background: #eef0f4;
+            color: #14213d;
+            width: 22px;
+            height: 22px;
+            border-radius: 4px;
+            font-size: 0.72rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
         }
+        .back-link {
+            display: block;
+            text-align: center;
+            margin-top: 36px;
+            color: #14213d;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.92rem;
+        }
+        .back-link:hover { text-decoration: underline; }
+        .line-btn {
+            display: inline-block;
+            background: #14213d;
+            color: white;
+            padding: 11px 24px;
+            border-radius: 4px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.9rem;
+            margin-top: 8px;
+        }
+        .line-btn:hover { background: #1f2f52; }
     </style>
-<!-- ▼ 社内の印(ccInternal-flag-v1): ?internal=1 で開くと、このブラウザでは計測(GA4・Meta)を送らない。?internal=0 で解除 -->
-<script>
-(function () {
-  try {
-    var m = location.search.match(/[?&]internal=([01])(?:&|$)/);
-    if (m) { if (m[1] === '1') localStorage.setItem('ccInternal', '1'); else localStorage.removeItem('ccInternal'); }
-    if (localStorage.getItem('ccInternal') === '1') {
-      window.ccInternal = true;
-      window['ga-disable-G-2W445QW2F4'] = true;   // GA4: 以後のデータ送信を止める
-      window.fbq = function () {};                // Meta: ピクセルを読み込まず、呼び出しも無視する
-      // 購入ページ・試用版へのリンクにも印を引き継ぐ(ドメインが違うと印が引き継がれないため)
-      document.addEventListener('DOMContentLoaded', function () {
-        var links = document.querySelectorAll('a[href*="camsinc.github.io/cashcalendar"], a[href*="cashcalendar.jp"]');
-        for (var i = 0; i < links.length; i++) {
-          var a = links[i];
-          if (a.hostname === location.hostname || a.href.indexOf('internal=') > -1) continue;
-          if (a.protocol !== 'https:' && a.protocol !== 'http:') continue;
-          var hash = a.hash;
-          var base = a.href.replace(hash, '');
-          a.href = base + (base.indexOf('?') > -1 ? '&' : '?') + 'internal=1' + hash;
-        }
-      });
-    }
-  } catch (e) {}
-})();
-</script>
-    <!-- Meta Pixel Code -->
-    <script>
-    !function(f,b,e,v,n,t,s)
-    {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
-    n.callMethod.apply(n,arguments):n.queue.push(arguments)};
-    if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
-    n.queue=[];t=b.createElement(e);t.async=!0;
-    t.src=v;s=b.getElementsByTagName(e)[0];
-    s.parentNode.insertBefore(t,s)}(window, document,'script',
-    'https://connect.facebook.net/en_US/fbevents.js');
-    fbq('init', '4058785644448603');
-    fbq('track', 'PageView');
-    </script>
-    <noscript><img height="1" width="1" style="display:none"
-    src="https://www.facebook.com/tr?id=4058785644448603&ev=PageView&noscript=1"
-    /></noscript>
-    <!-- End Meta Pixel Code -->
-
-    <!-- Google Analytics -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-2W445QW2F4"></script>
-    <script>
-      window.dataLayer = window.dataLayer || [];
-      function gtag(){dataLayer.push(arguments);}
-      gtag('js', new Date());
-      gtag('config', 'G-2W445QW2F4');
-    </script>
 </head>
 <body>
-
-    <div class="hero">
-        <div class="hero-banner">
-            <img src="assets/hero-banner.webp" alt="CashCalendar キャッシュカレンダー - お金の見える化で、未来の安心をつくる">
+    <div class="container">
+        <div class="header">
+            <h1>❓ よくある質問</h1>
+            <p>CashCalendarについてのよくある質問をまとめました</p>
         </div>
-        <p>入金・支払の予定を入力するだけで、資金管理の状況を自動で見える化。資金不足の兆候も事前にアラートでお知らせします。</p>
-        <a href="purchase/" class="btn-primary">🛒 購入プランを見る</a>
 
-        <!-- ▼動画を追加する場合は、下記コメントを外してYouTubeの動画IDを差し替えてください -->
-        <!--
-        <div class="video-wrap">
-            <div class="video-frame">
-                <iframe src="https://www.youtube.com/embed/YOUR_VIDEO_ID" title="CashCalendar 紹介動画" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+        <div class="section-title">■ 基本情報</div>
+
+        <div class="faq-item">
+            <div class="question">CashCalendarとはどんなソフトですか？</div>
+            <div class="answer">会社の「お金の流れ」を日々の入力から自動集計し、今日時点の資金残高や今後の入金・支払予定をひと目で確認できる資金管理ソフトです。</div>
+        </div>
+
+        <div class="faq-item">
+            <div class="question">どんな人におすすめですか？</div>
+            <div class="answer">経理担当者、個人事業主、中小企業の経営者様など、日々の入出金や資金管理を手計算やExcelで行っている方におすすめです。また、閲覧版とメール・Dropbox連携を使えば、顧問の経営コンサルタントの方とデータを共有し、より緻密なアドバイスを受けることもできます。</div>
+        </div>
+
+        <div class="section-title">■ 使い方について</div>
+
+        <div class="faq-item">
+            <div class="question">日々の入力の中で、値引きや手数料などでカレンダー上の金額と実際の銀行残高に差額が出た場合、その都度取引を修正する必要がありますか？</div>
+            <div class="answer">いいえ、その都度細かく修正する必要はありません。請求書・買掛金の「調整額」欄に差額を入力すれば、当初の予定金額を残したまま正しい実績を記録できます。銀行残高自体がずれた場合も、銀行残高マスタの金額を直接修正するだけで大丈夫です。CashCalendarは「今日時点の残高」さえ実際の銀行残高と合っていれば十分という考え方なので、過去の1円単位のズレを追いかける必要はありません。</div>
+        </div>
+
+        <div class="faq-item">
+            <div class="question">残高不足などお知らせする機能はありますか？</div>
+            <div class="answer">はい、「資金不足アラート」機能があります。今後30日以内に、銀行口座の残高が支払予定額を下回りそうな場合、ダッシュボード画面に赤い警告として自動的に表示されます。問題がなければ緑色で表示されるので、資金管理の状況が一目で分かります。</div>
+        </div>
+
+        <div class="faq-item">
+            <div class="question">初回ログイン後に会社情報の入力を求められますが、なぜですか？</div>
+            <div class="answer">会社名・創立日・決算月の3項目は、グラフの「期別」表示に必要な必須情報のため、最初にご入力いただく仕組みになっています。この3点さえ入力すれば、他の項目は後からいつでも追加できます。</div>
+        </div>
+
+        <div class="section-title">■ 購入・料金</div>
+
+        <div class="faq-item">
+            <div class="question">正規版はどのように購入できますか？</div>
+            <div class="answer">買い切りプラン(発売記念価格¥34,800)と月額プラン(月額580円(税込)、回数の定めなし)からお選びいただけます。下記より直接ご購入いただけます。<br>
+            <a href="../purchase/" class="line-btn">🛒 購入ページへ進む</a>
             </div>
         </div>
-        -->
 
-        <div class="hero-shot">
-            <img src="assets/screenshot-calendar.png" alt="CashCalendar 資金管理カレンダー画面" onclick="openLightbox(this.src)">
+        <div class="faq-item">
+            <div class="question">買い切りプランと月額プランの違いは何ですか？</div>
+            <div class="answer">買い切りプランは一括払いでご購入後は追加費用なしでずっとご利用いただけます。月額プランは月額580円(税込)のお支払いで、回数の定めなくご利用いただけます。機能に違いはありません。</div>
         </div>
+
+        <div class="faq-item">
+            <div class="question">支払い方法は何がありますか？</div>
+            <div class="answer">クレジットカード決済(Stripe)にてお支払いいただけます。</div>
+        </div>
+
+        <div class="faq-item">
+            <div class="question">クレジットカード情報は安全に扱われますか？</div>
+            <div class="answer">はい、ご安心ください。決済には世界120カ国以上、数百万社の企業で導入されている大手決済代行サービス「Stripe」を利用しています。Stripe社はカード情報セキュリティの国際基準であるPCI DSSの最高レベル認証を取得しており、通信はすべてSSL/TLSで暗号化されています。お客様のクレジットカード情報はStripe社が直接管理するものであり、当社(株式会社キャムズ)がカード情報を保存・保有することはありません。</div>
+        </div>
+
+        <div class="faq-item">
+            <div class="question">月額プランの解約はできますか？</div>
+            <div class="answer">はい、月額プランはいつでも解約できます。解約後も、お支払い済みの期間の最終日までご利用いただけます。それ以降のご請求はありません。</div>
+        </div>
+
+        <div class="faq-item">
+            <div class="question">返金は可能ですか？</div>
+            <div class="answer">本サービスはダウンロード形式のデジタルコンテンツのため、お客様のご都合による返金は原則お受けできません。ただし、システムエラー等により商品が正しく提供されない場合は、個別に対応いたします。</div>
+        </div>
+
+        <div class="section-title">■ 試用版・閲覧版</div>
+
+        <div class="faq-item">
+            <div class="question">試用版と正規版の違いは何ですか？</div>
+            <div class="answer">試用版はすべての機能を10件まで無料でお試しいただけます(利用期間の制限はありません)。正規版はデータ件数無制限でご利用いただけます。</div>
+        </div>
+
+        <div class="faq-item">
+            <div class="question">試用版に使用期限はありますか？</div>
+            <div class="answer">ありません。ただし各項目の登録は10件までとなります。</div>
+        </div>
+
+        <div class="faq-item">
+            <div class="question">閲覧版はどのような場合に使いますか？</div>
+            <div class="answer">コンサルタントや金融機関など、外部の第三者にデータを共有する場合に使います。閲覧版はデータの確認のみが可能で、入力・編集はできません。</div>
+        </div>
+
+        <div class="faq-item">
+            <div class="question">閲覧版は誰でも無料で使えますか？</div>
+            <div class="answer">はい、無料でダウンロードいただけます。ただし閲覧するには、正規版ご利用者が発行するクライアントID(またはアクセスID)が必要です。</div>
+        </div>
+
+        <div class="section-title">■ インストール・動作環境</div>
+
+        <div class="faq-item">
+            <div class="question">インストールは必要ですか？</div>
+            <div class="answer">はい、インストールが必要です。ダウンロードしたSetup.exeファイルを実行し、画面の案内に従ってインストールを完了してください。</div>
+        </div>
+
+        <div class="faq-item">
+            <div class="question">Macでも使えますか？</div>
+            <div class="answer">はい、正規版はWindows・Macの両方に対応しています。ご購入後のメールに、Windows版とMac版それぞれのダウンロードリンクをお送りします。なお、閲覧版は現在Windows版のみです。</div>
+        </div>
+
+        <div class="faq-item">
+            <div class="question">スマートフォンやタブレットでも使えますか？</div>
+            <div class="answer">正規版はパソコン（Windows・Mac）専用です。試用版はWebブラウザ版のため、スマートフォン・タブレットでもご覧いただけます。</div>
+        </div>
+
+        <div class="section-title">■ セキュリティ・データ</div>
+
+        <div class="faq-item">
+            <div class="question">データの安全性は大丈夫ですか？</div>
+            <div class="answer">入力したデータは、お客様のパソコン内に保存され、当社のサーバーには送信されません。メールやDropboxで共有するデータは暗号化され、発行されたIDを持つ方だけが閲覧版で開けます。IDは他の方に知られないようご注意ください。バックアップファイルは、ログインパスワードを鍵として暗号化して保存されます（設定でOFFにもできます）。パスワードは初期値から変更してご利用ください。</div>
+        </div>
+
+        <div class="faq-item">
+            <div class="question">他の人とデータを共有するにはどうすればいいですか？</div>
+            <div class="answer">Dropbox連携を使うと、保存のたびに共有フォルダへ最新データを自動で上書きできます（設定でON）。コンサルタントなどを共有フォルダに招待すると、無料の閲覧版アプリで、発行されたIDを入力してデータを確認できます。IDを持たない方は、ファイルを入手しても内容を見ることはできません。閲覧のみの権限は、Dropbox側の共有設定で指定します。メールでデータファイルをお送りする方法もあります（IDは、データとは別のメールでお送りします）。</div>
+        </div>
+
+        <div class="section-title">■ パスワード・ログイン</div>
+
+        <div class="faq-item">
+            <div class="question">パスワードを忘れてしまいました</div>
+            <div class="answer">初回設定時に発行される「リセットキー」を使うと、パスワードを初期値(1234)にリセットできます。リセットキーも忘れた場合は、あなたと配偶者・お子様の誕生日など、記念日の合計を入力すると再生成できます。</div>
+        </div>
+
+        <div class="faq-item">
+            <div class="question">パソコンを買い替えた場合、データは引き継げますか？</div>
+            <div class="answer">はい。保存したデータファイルとシリアル番号があれば、新しいパソコンでも引き続きご利用いただけます。</div>
+        </div>
+
+        <div class="section-title">■ サポート・その他</div>
+
+        <div class="faq-item">
+            <div class="question">お友達紹介キャンペーンとは？</div>
+            <div class="answer">CashCalendarをご購入いただいたお客様には、専用の紹介コードが発行され、メールにてお知らせします。お友達がそのコードを使って<strong>買い切りプランをご購入</strong>されると、紹介した方にAmazonギフト券1,000円分をプレゼントします(月額プランのご購入は謝礼の対象外です)。</div>
+        </div>
+
+        <div class="faq-item">
+            <div class="question">操作方法が分からない場合はどうすればいいですか？</div>
+            <div class="answer">使用マニュアルをご用意しております。このLINEからも、お気軽にお問い合わせください。</div>
+        </div>
+
+        <a href="../" class="back-link">← トップページに戻る</a>
     </div>
-
-    <section>
-        <div class="wrap">
-            <div class="section-label">こんなお悩みありませんか</div>
-            <ul class="problem-list">
-                <li>資金管理をExcelや手計算で行っていて、ミスや漏れが心配</li>
-                <li>来月・再来月の資金が足りるのか、パッと確認できない</li>
-                <li>資金ショートの兆候に、直前まで気づけなかった</li>
-                <li>顧問のコンサルタントに、資金状況をうまく共有できない</li>
-            </ul>
-        </div>
-    </section>
-
-    <section class="features">
-        <div class="wrap">
-            <div class="section-title">CashCalendarでできること</div>
-
-            <div class="showcase-row">
-                <div class="showcase-img"><img src="assets/screenshot-dashboard.png" alt="ダッシュボード画面" onclick="openLightbox(this.src)"></div>
-                <div class="showcase-text">
-                    <div class="tag">ダッシュボード</div>
-                    <h3>今の資金状況を1画面で把握</h3>
-                    <p>現在資金残高、未入金・未払金、本日の入出金予定、クレジットカード引落予定まで、必要な数字がすべて1画面に集約。複数の銀行口座残高もリアルタイムで確認できます。</p>
-                </div>
-            </div>
-
-            <div class="showcase-row reverse">
-                <div class="showcase-img"><img src="assets/screenshot-alert.png" alt="資金不足アラート画面" onclick="openLightbox(this.src)"></div>
-                <div class="showcase-text">
-                    <div class="tag">資金不足アラート</div>
-                    <h3>資金ショートの兆候を事前に察知</h3>
-                    <p>今後30日以内に口座残高が支払予定額を下回りそうな場合、不足額まで自動で警告表示。慌てて資金を工面する前に、余裕を持って対策できます。</p>
-                </div>
-            </div>
-
-            <div class="showcase-row">
-                <div class="showcase-img"><img src="assets/screenshot-form.png" alt="クリック入力フォーム画面" onclick="openLightbox(this.src)"></div>
-                <div class="showcase-text">
-                    <div class="tag">かんたん入力</div>
-                    <h3>クリック中心で日々の入力はここだけ</h3>
-                    <p>請求書(売上)・買掛金(支払)・クレジットカード引落の予定を、プルダウンとクリックで素早く登録。日々の資金管理入力の手間を最小限にします。</p>
-                </div>
-            </div>
-
-            <div class="showcase-row reverse">
-                <div class="showcase-img"><img src="assets/screenshot-graph.png" alt="グラフ機能画面" onclick="openLightbox(this.src)"></div>
-                <div class="showcase-text">
-                    <div class="tag">グラフ分析</div>
-                    <h3>支払内訳を科目別・月別に可視化</h3>
-                    <p>固定経費や支払いの内訳を円グラフ・棒グラフで自動集計。今月の使いすぎ・傾向がひと目で分かり、経営判断のスピードが上がります。</p>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <section class="features">
-        <div class="wrap">
-            <div class="section-title">まずは無料で試してみる</div>
-            <div class="downloads">
-                <div class="dl-card">
-                    <h3>🧪 試用版</h3>
-                    <p><strong>メアド入力すら不要。</strong><br>0.5秒で資金繰り予測を開始。</p>
-                    <div class="trial-tags">
-                        <span class="trial-tag">登録なし</span>
-                        <span class="trial-tag">無料</span>
-                        <span class="trial-tag">即時利用</span>
-                    </div>
-                    <a href="https://cashcalendar.jp/trial.html" class="btn-solid">今すぐ試す</a>
-                </div>
-                <div class="dl-card">
-                    <h3>👁️ 閲覧版</h3>
-                    <p>コンサルタント・金融機関との共有向け閲覧専用の無料版<br><small style="color:#9aa1ab;">※ご利用には正規版発行のクライアントID・アクセスIDが必要です</small></p>
-                    <a href="viewer/" class="btn-outline">無料ダウンロード</a>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <section id="pricing">
-        <div class="wrap">
-            <div class="section-title">料金プラン</div>
-            <div class="plans">
-                <div class="plan-card">
-                    <div class="plan-name">買い切りプラン</div>
-                    <div style="font-size:0.78rem;color:#c2703d;font-weight:700;margin-bottom:2px;">発売記念価格</div>
-                    <div class="plan-price">¥34,800<small>(税込)</small></div>
-                    <div class="plan-sub">一度のお支払いでずっと使えます</div>
-                    <a href="purchase/" class="btn-plan">このプランで購入</a>
-                </div>
-                <div class="plan-card">
-                    <div class="plan-name">月額プラン</div>
-                    <div class="plan-price">¥580<small>/月</small></div>
-                    <div class="plan-sub">いつでも解約できます</div>
-                    <a href="purchase/" class="btn-plan">このプランで購入</a>
-                </div>
-            </div>
-            <div class="price-note">お支払いはクレジットカード(Stripe)のみ対応</div>
-        </div>
-    </section>
-
-    <section class="trust">
-        <div class="wrap">
-            <div class="section-title" style="margin-bottom:16px;">安心してご購入いただけます</div>
-            <div class="trust-badges">
-                <div>🔐 PCI DSS準拠のStripe決済</div>
-                <div>🧾 カード情報は当社で非保有</div>
-                <div>🇯🇵 国内事業者運営</div>
-            </div>
-        </div>
-    </section>
-
-    <section>
-        <div class="wrap">
-            <div class="line-support">
-                <div class="response-badge">⏱ 365日12時間以内に回答</div>
-                <h3>📱 ご質問はLINEでお気軽に</h3>
-                <p>購入前の疑問から使い方のご相談まで、公式LINEで直接お問い合わせいただけます。365日12時間以内にご返信いたします。</p>
-                <a href="https://line.me/R/ti/p/@162sebzn" class="btn-line">友だち追加してLINEで相談する</a>
-            </div>
-        </div>
-    </section>
-
-    <section id="referral">
-        <div class="wrap">
-            <div class="referral">
-                <div class="tag">今なら</div>
-                <p>🎁 <strong>お友達紹介キャンペーン実施中!</strong><br>お友達をご紹介いただくと、Amazonギフト券1,000円分をプレゼントします。<br><small>ご購入時にご登録の携帯電話番号が、そのまま紹介コードになります。お友達にLINEやメールでお伝えください(ご自身のコードでのご購入＝自己紹介はキャンペーン対象外です)。謝礼の対象は、ご紹介のお友達が買い切りプランをご購入いただいた場合に限ります。</small></p>
-            </div>
-        </div>
-    </section>
-
-    <section class="final-cta">
-        <div class="wrap">
-            <h2>資金管理の不安を、CashCalendarで解消しませんか</h2>
-            <p>発売記念価格 買い切り¥34,800、または月額¥580でご利用いただけます</p>
-            <a href="purchase/" class="btn-primary">🛒 購入プランを見る</a>
-        </div>
-    </section>
-
-    <section id="company" style="background:#f4f6f9;">
-        <div class="wrap">
-            <div class="section-title">運営会社</div>
-            <table style="width:100%; max-width:560px; margin:0 auto; border-collapse:collapse; font-size:0.9rem; color:#4b5563;">
-                <tr style="border-top:1px solid #e3e6ec;">
-                    <th style="text-align:left; padding:14px 16px; width:140px; color:#14213d; font-weight:700; vertical-align:top;">会社名</th>
-                    <td style="padding:14px 16px;">株式会社キャムズ</td>
-                </tr>
-                <tr style="border-top:1px solid #e3e6ec;">
-                    <th style="text-align:left; padding:14px 16px; color:#14213d; font-weight:700; vertical-align:top;">所在地</th>
-                    <td style="padding:14px 16px;">滋賀県栗東市六地蔵709番地3</td>
-                </tr>
-                <tr style="border-top:1px solid #e3e6ec;">
-                    <th style="text-align:left; padding:14px 16px; color:#14213d; font-weight:700; vertical-align:top;">法人番号</th>
-                    <td style="padding:14px 16px;">5160001013823　<a href="https://www.houjin-bangou.nta.go.jp/henkorireki-johoto.html?selHouzinNo=5160001013823" target="_blank" rel="noopener">（国税庁 法人番号公表サイトで確認 &#8599;）</a></td>
-                </tr>
-                <tr style="border-top:1px solid #e3e6ec;">
-                    <th style="text-align:left; padding:14px 16px; color:#14213d; font-weight:700; vertical-align:top;">事業内容</th>
-                    <td style="padding:14px 16px;">資金管理ソフト「CashCalendar」の開発・販売</td>
-                </tr>
-                <tr style="border-top:1px solid #e3e6ec;">
-                    <th style="text-align:left; padding:14px 16px; color:#14213d; font-weight:700; vertical-align:top;">お問い合わせ</th>
-                    <td style="padding:14px 16px;"><a href="https://line.me/R/ti/p/@162sebzn" target="_blank" rel="noopener">公式LINE</a></td>
-                </tr>
-                <tr style="border-top:1px solid #e3e6ec; border-bottom:1px solid #e3e6ec;">
-                    <th style="text-align:left; padding:14px 16px; color:#14213d; font-weight:700; vertical-align:top;">利用規約・特定商取引法<br>に基づく表記</th>
-                    <td style="padding:14px 16px;"><a href="https://cashcalendar.jp/terms.html" target="_blank" rel="noopener">こちら</a></td>
-                </tr>
-            </table>
-        </div>
-    </section>
-
-    <footer>
-        <a href="https://line.me/R/ti/p/@162sebzn">📱 LINEサポート</a>
-        <a href="faq/">❓ よくある質問</a>
-        <a href="https://cashcalendar.jp/manual.html">📖 使い方ガイド</a>
-        <a href="https://cashcalendar.jp/terms.html">📄 利用規約</a>
-        <a href="https://cashcalendar.jp/privacy.html">🔒 プライバシーポリシー</a>
-        <div class="copyright">© 2026 CashCalendar運営 株式会社キャムズ. All rights reserved.</div>
-        <div style="margin-top: 10px; font-size: 0.75rem; color: #b0b6bf; line-height: 1.9;">
-            運営：株式会社キャムズ　法人番号：5160001013823
-            <a href="https://www.houjin-bangou.nta.go.jp/henkorireki-johoto.html?selHouzinNo=5160001013823" target="_blank" rel="noopener" style="color:#b0b6bf; font-weight:400; margin:0;">（国税庁 法人番号公表サイトで確認 &#8599;）</a><br>
-            <a href="https://camsinc.github.io/cashcalendar/#company" target="_blank" rel="noopener" style="color:#b0b6bf; font-weight:400; margin:0 6px;">会社概要</a>
-            <a href="https://cashcalendar.jp/terms.html" target="_blank" rel="noopener" style="color:#b0b6bf; font-weight:400; margin:0 6px;">利用規約・特定商取引法に基づく表記</a>
-            <a href="https://cashcalendar.jp/privacy.html" target="_blank" rel="noopener" style="color:#b0b6bf; font-weight:400; margin:0 6px;">プライバシーポリシー</a>
-        </div>
-    </footer>
-
-    <div class="lightbox" id="lightbox" onclick="closeLightbox()">
-        <span class="close-btn">&times;</span>
-        <img id="lightbox-img" src="" alt="拡大画像">
-    </div>
-    <script>
-        function openLightbox(src) {
-            document.getElementById('lightbox-img').src = src;
-            document.getElementById('lightbox').classList.add('open');
-        }
-        function closeLightbox() {
-            document.getElementById('lightbox').classList.remove('open');
-        }
-    </script>
-
-<script>
-document.querySelectorAll('a[href="purchase/"]').forEach(function(el){
-    el.addEventListener('click', function(){ if (window.fbq) fbq('trackCustom', 'ClickPurchase'); });
-});
-document.querySelectorAll('a[href="https://cashcalendar.jp/trial.html"]').forEach(function(el){
-    el.addEventListener('click', function(){ if (window.fbq) fbq('trackCustom', 'ClickTrial'); });
-});
-</script>
 </body>
 </html>
