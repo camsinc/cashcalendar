@@ -1,153 +1,19 @@
 <!DOCTYPE html>
 <html lang="ja">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width,initial-scale=1">
-    <title>CashCalendar - プラン選択</title>
-    <meta name="robots" content="noindex, follow">
-<!-- ▼ 社内の印(ccInternal-flag-v1): ?internal=1 で開くと、このブラウザでは計測(GA4・Meta)を送らない。?internal=0 で解除 -->
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>ページが移動しました - CashCalendar</title>
+<link rel="canonical" href="https://cashcalendar.jp/purchase/">
+<noscript><meta http-equiv="refresh" content="0; url=https://cashcalendar.jp/purchase/"></noscript>
 <script>
-(function () {
-  try {
-    var m = location.search.match(/[?&]internal=([01])(?:&|$)/);
-    if (m) { if (m[1] === '1') localStorage.setItem('ccInternal', '1'); else localStorage.removeItem('ccInternal'); }
-    if (localStorage.getItem('ccInternal') === '1') {
-      window.ccInternal = true;
-      window['ga-disable-G-2W445QW2F4'] = true;   // GA4: 以後のデータ送信を止める
-      window.fbq = function () {};                // Meta: ピクセルを読み込まず、呼び出しも無視する
-      // 購入ページ・試用版へのリンクにも印を引き継ぐ(ドメインが違うと印が引き継がれないため)
-      document.addEventListener('DOMContentLoaded', function () {
-        var links = document.querySelectorAll('a[href*="camsinc.github.io/cashcalendar"], a[href*="cashcalendar.jp"]');
-        for (var i = 0; i < links.length; i++) {
-          var a = links[i];
-          if (a.hostname === location.hostname || a.href.indexOf('internal=') > -1) continue;
-          if (a.protocol !== 'https:' && a.protocol !== 'http:') continue;
-          var hash = a.hash;
-          var base = a.href.replace(hash, '');
-          a.href = base + (base.indexOf('?') > -1 ? '&' : '?') + 'internal=1' + hash;
-        }
-      });
-    }
-  } catch (e) {}
-})();
+// 旧アドレス(camsinc.github.io)から cashcalendar.jp へ自動で移る。
+// ?session_id=… や ?internal=1 などの付き物(クエリ)と # 以降も、そのまま引き継ぐ。
+location.replace("https://cashcalendar.jp/purchase/" + location.search + location.hash);
 </script>
-    <!-- ▼ Googleアナリティクス -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-2W445QW2F4"></script>
-    <script>
-      window.dataLayer = window.dataLayer || [];
-      function gtag(){dataLayer.push(arguments);}
-      gtag('js', new Date());
-      gtag('config', 'G-2W445QW2F4');
-    </script>
-    <!-- ▼ Metaピクセル -->
-    <script>
-    !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
-    n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;
-    n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
-    t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,
-    document,'script','https://connect.facebook.net/en_US/fbevents.js');
-    fbq('init', '4058785644448603');
-    fbq('track', 'PageView');
-    </script>
-    <style>
-        * { box-sizing: border-box; }
-        body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI','Hiragino Sans','Noto Sans JP',sans-serif;margin:0;padding:50px 20px;background:#f8f9fa;min-height:100vh;display:flex;align-items:center;justify-content:center;}
-        .container{background:white;padding:50px 40px;border-radius:8px;box-shadow:0 2px 20px rgba(0,0,0,0.08);max-width:480px;width:100%;text-align:center;}
-        h1{color:#2c3e50;margin:0 0 10px 0;font-size:28px;}
-        .plan{border:2px solid #e0e0e0;border-radius:8px;padding:24px;margin-top:20px;text-align:left;}
-        .plan.highlight{border-color:#2c3e50;}
-        .plan-title{font-size:16px;font-weight:700;color:#2c3e50;margin-bottom:8px;}
-        .plan-price{font-size:32px;font-weight:700;color:#2c3e50;margin-bottom:4px;}
-        .plan-sub{font-size:13px;color:#7f8c8d;margin-bottom:16px;}
-        .btn{display:block;width:100%;padding:14px;background:#2c3e50;color:white;border:none;border-radius:5px;font-size:15px;font-weight:600;text-align:center;cursor:pointer;box-sizing:border-box;}
-        .btn:disabled{opacity:0.6;cursor:default;}
-        .campaign{margin-top:20px;padding:14px 16px;background:linear-gradient(135deg,#ff9800,#ff6f00);color:white;border-radius:8px;font-size:14px;font-weight:600;line-height:1.6;}
-        .campaign .label{display:inline-block;background:rgba(255,255,255,0.25);padding:2px 10px;border-radius:3px;font-size:11px;margin-bottom:6px;}
-        .faq-box{max-width:440px;margin:20px auto 0;padding:18px;background:#f8f9fa;border-radius:8px;text-align:left;}
-        .faq-title{font-weight:600;font-size:14px;margin-bottom:12px;color:#333;}
-        .faq-q{font-weight:600;font-size:12px;color:#2c3e50;}
-        .faq-a{font-size:12px;color:#555;margin-top:3px;margin-bottom:12px;}
-        .error{color:#f44336;font-size:13px;margin-top:12px;display:none;}
-        .afterbuy{margin-top:20px;padding:18px 20px;background:#f4f8fc;border:1px solid #dfe8f1;border-radius:8px;text-align:left;}
-        .afterbuy-title{font-weight:700;font-size:15px;color:#2c3e50;margin-bottom:8px;}
-        .afterbuy ol{margin:0;padding-left:1.4em;font-size:13px;color:#444;line-height:1.8;}
-        .afterbuy .afterbuy-note{margin:10px 0 0;font-size:11.5px;color:#7f8c8d;line-height:1.7;}
-    </style>
 </head>
-<body>
-<div class="container">
-    <h1>CashCalendar</h1>
-    <p style="color:#7f8c8d;">資金管理カレンダーシステム</p>
-    <div class="afterbuy" id="after-buy">
-        <div class="afterbuy-title">ご購入後の流れ</div>
-        <ol>
-            <li><strong>お支払い</strong>：クレジットカードでお支払いいただけます。スマートフォンからのご購入でも大丈夫です。</li>
-            <li><strong>メールが届きます</strong>：お支払いが完了すると、通常は数分以内に、ご入力いただいたメールアドレスに「ダウンロードリンク」と「シリアル番号」をお送りします。</li>
-            <li><strong>パソコンにインストール</strong>：WindowsまたはMacのパソコンでメールのリンクを開き、お使いのパソコンに合ったCashCalendarをインストールしてください。</li>
-            <li><strong>シリアル番号を入力</strong>：起動後にシリアル番号を入力すれば、すぐにお使いいただけます。</li>
-        </ol>
-        <p class="afterbuy-note">※ご利用にはWindowsまたはMacのパソコンが必要です。<br>※メールが届かない場合は、迷惑メールフォルダをご確認いただくか、公式LINEからお問い合わせください。<br>※月額プランはいつでも解約できます。解約された時点でご利用は停止となります。</p>
-    </div>
-    <div class="plan highlight">
-        <div class="plan-title">買い切りプラン</div>
-        <div style="color:#c2703d;font-weight:700;font-size:13px;">発売記念価格</div>
-        <div class="plan-price">¥34,800</div>
-        <div class="plan-sub">税込・一括払い</div>
-        <button class="btn" onclick="startCheckout('onetime', this)">このプランで購入</button>
-    </div>
-    <div class="plan">
-        <div class="plan-title">月額プラン</div>
-        <div class="plan-price">¥580<span style="font-size:14px;font-weight:400;">/月</span></div>
-        <div class="plan-sub">※月額プランはいつでも解約できます。解約後も、お支払い済みの期間の最終日までご利用いただけます。</div>
-        <button class="btn" onclick="startCheckout('subscription', this)">このプランで購入</button>
-    </div>
-    <p style="font-size:13px;color:#1a6fb0;background:#eaf4fc;border-radius:6px;padding:10px 14px;text-align:center;margin:14px 0 0;">※ お支払い画面の表示まで1分ほどかかる場合があります。「処理中...」のままお待ちください。</p>
-    <div class="campaign"><span class="label">今なら</span><br>🎁 ご紹介キャンペーン実施中!<br>お友達をご紹介いただくとAmazonギフト券1,000円分をプレゼント<br><span style="font-size:11px;font-weight:400;">※謝礼の対象は、ご紹介のお友達が買い切りプランをご購入いただいた場合に限ります</span></div>
-    <div class="faq-box">
-        <div class="faq-title">よくある質問</div>
-        <div class="faq-q">Q. 買い切りとサブスクの違いは？</div>
-        <div class="faq-a">機能に違いはありません。買い切りは一括払い、月額プランは月々¥580のお支払いです。</div>
-        <div class="faq-q">Q. 月額プランは解約できますか？</div>
-        <div class="faq-a">いつでも解約できます。解約後も、お支払い済みの期間の最終日までご利用いただけます。それ以降のご請求はありません。</div>
-        <div class="faq-q">Q. 返金は可能ですか？</div>
-        <div class="faq-a">デジタル商品のため原則返金不可ですが、システムエラー等の場合は個別対応します。</div>
-        <div class="faq-q">Q. カード情報は安全ですか？</div>
-        <div class="faq-a">世界的に信頼される決済サービスStripeを利用しており、カード情報は当社では保有しません。</div>
-    </div>
-    <p style="margin-top:20px;font-size:12px;"><a href="https://cashcalendar.jp/terms.html" target="_blank" style="color:#7f8c8d;">利用規約・特定商取引法に基づく表記はこちら</a></p>
-    <p class="error" id="errorMsg">決済ページを生成できませんでした。しばらくしてから再度お試しください。</p>
-</div>
-<script>
-const GAS_URL = 'https://script.google.com/macros/s/AKfycbwMFwldg_YNQbR4wB1B4UJjbjeFJlzgEVvnkHr-P6hNqBVF7-MVCtyEqCjxpG1SNiUI/exec';
-// ページを開いた直後に、裏でGASを起こしておく(しばらく使われていないと初回の応答が遅くなるため。購入ボタンを押した後の待ち時間を短くする)
-try { fetch(GAS_URL + '?action=health', { cache: 'no-store' }).catch(function () {}); } catch (e) {}
-async function startCheckout(plan, btn) {
-    const errorEl = document.getElementById('errorMsg');
-    errorEl.style.display = 'none';
-    btn.disabled = true;
-    const originalText = btn.textContent;
-    btn.textContent = '処理中...';
-    const value = plan === 'subscription' ? 580 : 34800;
-    try { localStorage.setItem('ccPlan', JSON.stringify({plan: plan, value: value, t: Date.now()})); } catch (e) {}
-    try {
-        if (window.gtag) gtag('event', 'begin_checkout', {currency: 'JPY', value: value, plan: plan});
-        if (window.fbq) fbq('track', 'InitiateCheckout', {currency: 'JPY', value: value, content_name: plan});
-    } catch (e) {}
-    try {
-        const res = await fetch(GAS_URL + '?action=createSession&plan=' + plan);
-        const data = await res.json();
-        if (data.url) {
-            window.location.href = data.url;
-        } else {
-            throw new Error(data.error || 'unknown error');
-        }
-    } catch (err) {
-        try { if (window.gtag) gtag('event', 'checkout_error', {plan: plan}); } catch (e) {}
-        errorEl.style.display = 'block';
-        btn.disabled = false;
-        btn.textContent = originalText;
-    }
-}
-</script>
+<body style="font-family:sans-serif;text-align:center;padding:50px;">
+<p>ページが移動しました。自動で移らない場合は、<a href="https://cashcalendar.jp/purchase/">こちら</a>をおしてください。</p>
 </body>
 </html>
